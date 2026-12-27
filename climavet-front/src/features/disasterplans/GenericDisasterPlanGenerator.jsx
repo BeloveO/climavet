@@ -6,6 +6,22 @@ import Footer from '../../pages/footer'
 
 const STEPS = ['Select Disaster Type', 'Generating Plan', 'Review & Finalize']
 
+const PROVINCES = [
+    ['AB', 'Alberta'],
+    ['BC', 'British Columbia'],
+    ['MB', 'Manitoba'],
+    ['NB', 'New Brunswick'],
+    ['NL', 'Newfoundland and Labrador'],
+    ['NS', 'Nova Scotia'],
+    ['ON', 'Ontario'],
+    ['PE', 'Prince Edward Island'],
+    ['QC', 'Quebec'],
+    ['SK', 'Saskatchewan'],
+    ['NT', 'Northwest Territories'],
+    ['NU', 'Nunavut'],
+    ['YT', 'Yukon']
+]
+
 function Section({ title, children }) {
     return (
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -31,6 +47,7 @@ function BulletList({items, render}) {
 function GenericDisasterPlans() {
     const [disasterTypes, setDisasterTypes] = useState([])
     const [selectedDisasterType, setSelectedDisasterType] = useState('')
+    const [selectedProvince, setSelectedProvince] = useState('AB')
     const [step, setStep] = useState(0) // 0 = select, 1 = generating, 2 = review
     const [plan, setPlan] = useState(null)
     const [loading, setLoading] = useState(false)
@@ -61,7 +78,8 @@ function GenericDisasterPlans() {
 
         axios.get('/api/disaster-plans/plans/generate/', {
             params: {
-                disaster_type: selectedDisasterType
+                disaster_type: selectedDisasterType,
+                province: selectedProvince
             },
             headers: {
                 'Content-Type': 'application/json',
@@ -201,6 +219,23 @@ function GenericDisasterPlans() {
                                 {disasterTypes.map((type) => (
                                     <option key={type.id} value={type.id}>
                                         {type.name}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <label htmlFor="province" className="mt-6 block text-sm font-medium text-slate-700">
+                                Province or territory
+                            </label>
+                            <select
+                                id="province"
+                                value={selectedProvince}
+                                onChange={(e) => setSelectedProvince(e.target.value)}
+                                className="mt-2 block w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
+                            >
+                                <option value="">Select a province</option>
+                                {PROVINCES.map((province) => (
+                                    <option key={province[0]} value={province[0]}>
+                                        {province[1]}
                                     </option>
                                 ))}
                             </select>

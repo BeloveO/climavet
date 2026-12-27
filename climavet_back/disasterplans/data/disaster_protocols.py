@@ -1,22 +1,4 @@
-def _protocol(
-        pk, key, name, description, common_regions, preparation_steps, response_steps, 
-        recovery_steps, emergency_contacts, supplies_needed, training_requirements
-):
-    return {
-        "id": pk,
-        "name": name,
-        "description": description,
-        "disaster_type": key,
-        "created_at": "",
-        "common_regions": common_regions,
-        "preparation_steps": preparation_steps,
-        "response_steps": response_steps,
-        "recovery_steps": recovery_steps,
-        "emergency_contacts": emergency_contacts,
-        "supplies_needed": supplies_needed,
-        "training_requirements": training_requirements
-    }
-
+import copy
 
 #-------------------------------------------------------------------------
 # SHARED CONTENT FOR EVERY PROTOCOL
@@ -39,39 +21,50 @@ PROVINCIAL_EMERGENCY_MANAGEMENT_OFFICES = [
 ]
 
 PROVINCIAL_VETERINARY_MEDICAL_ASSOCIATION = [
-    {"province": "AB", "name": "Alberta veterinary regulator or association [verify name]", "phone": "1-780-489-5007", "type": "Professional"},
-    {"province": "BC", "name": "British Columbia veterinary regulator or association [verify name]", "phone": "1-604-929-7090", "type": "Professional"},
-    {"province": "MB", "name": "Manitoba veterinary regulator or association [verify name]", "phone": "1-204-832-1276", "type": "Professional"},
-    {"province": "NB", "name": "New Brunswick veterinary regulator or association [verify name]", "phone": "1-506-693-9994", "type": "Professional"},
-    {"province": "NL", "name": "Newfoundland and Labrador veterinary regulator or association [verify name]", "phone": "1-709-895-7123", "type": "Professional"},
-    {"province": "NS", "name": "Nova Scotia veterinary regulator or association [verify name]", "phone": "1-902-865-1876", "type": "Professional"},
-    {"province": "ON", "name": "Ontario veterinary regulator or association [verify name]", "phone": "1-519-824-5600", "type": "Professional"},
-    {"province": "PE", "name": "PEI veterinary regulator or association [verify name]", "phone": "1-902-367-3757", "type": "Professional"},
-    {"province": "QC", "name": "Ordre des médecins vétérinaires du Québec", "phone": "1-450-774-1427", "type": "Professional"},
-    {"province": "SK", "name": "Saskatchewan veterinary regulator or association [verify name]", "phone": "1-306-955-7862", "type": "Professional"},
-    {"province": "NT", "name": "NWT veterinary regulator or association [verify name]", "phone": "1-867-767-9067", "type": "Professional"},
-    {"province": "NU", "name": "Nunavut veterinary regulator or association [verify name]", "phone": "1-867-982-7668", "type": "Professional"},
-    {"province": "YT", "name": "Yukon veterinary regulator or association [verify name]", "phone": "1-800-661-0408", "type": "Professional"},
+    {"province": "AB", "name": "Alberta Veterinary Medical Association (ABVMA)", "phone": "1-780-489-5007", "type": "Professional"},
+    {"province": "BC", "name": "College Of Veterinarians Of British Columbia (CVBC)", "phone": "1-604-929-7090", "type": "Professional"},
+    {"province": "MB", "name": "Manitoba Veterinary Medical Association (MVMA)", "phone": "1-204-832-1276", "type": "Professional"},
+    {"province": "NB", "name": "New Brunswick Veterinary Medical Association (NBVMA)", "phone": "1-506-693-9994", "type": "Professional"},
+    {"province": "NL", "name": "Newfoundland And Labrador College Of Veterinarians (NLVetCollege)", "phone": "1-709-895-7123", "type": "Professional"},
+    {"province": "NS", "name": "Nova Scotia Veterinary Medical Association (NSVMA)", "phone": "1-902-865-1876", "type": "Professional"},
+    {"province": "ON", "name": "College Of Veterinarians Of Ontario (CVO)", "phone": "1-519-824-5600", "type": "Professional"},
+    {"province": "PE", "name": "Prince Edward Island Veterinary Medical Association (PEIVMA)", "phone": "1-902-367-3757", "type": "Professional"},
+    {"province": "QC", "name": "Ordre Des Médecins Vétérinaires Du Québec (OMVQ)", "phone": "1-450-774-1427", "type": "Professional"},
+    {"province": "SK", "name": "Saskatchewan Veterinary Medical Association (SVMA)", "phone": "1-306-955-7862", "type": "Professional"},
+    {"province": "NT", "name": "Northwest Territories Health and Social Services", "phone": "1-867-767-9067", "type": "Professional"},
+    {"province": "NU", "name": "Nunavut Department of Health", "phone": "1-867-982-7668", "type": "Professional"},
+    {"province": "YT", "name": "Yukon", "phone": "1-800-661-0408", "type": "Professional"},
 ]
 
-CLINIC_PROVINCE = "AB"
-
-def _contacts_for_province(rows, province_code):
-    """Return the contact entries for one province"""
-    return [
-        {"name": r["name"], "phone": r["phone"], "type": r["type"]}
-        for r in rows
-        if r["province"] == province_code
-    ]
-
+PROVINCE_CODES = ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK", "NT", "NU", "YT"]
 
 COMMON_CONTACTS = [
     {"name": "Emergency services (police, fire, ambulance)", "phone": "911", "type": "Emergency"},
     {"name": "Environment and Climate Change Canada weather alerts", "phone": "See weather.gc.ca", "type": "Weather alerts"},
     {"name": "Canadian Veterinary Medical Association", "phone": "1-800-567-2862", "type": "Professional"},
-    *_contacts_for_province(PROVINCIAL_EMERGENCY_MANAGEMENT_OFFICES, CLINIC_PROVINCE),
-    *_contacts_for_province(PROVINCIAL_VETERINARY_MEDICAL_ASSOCIATION, CLINIC_PROVINCE),
 ]
+
+def province_contacts(province_code):
+    """Return emergency and veterinary contacts for one province"""
+    code = (province_code or "").upper()
+    rows = [
+        r for r in PROVINCIAL_EMERGENCY_MANAGEMENT_OFFICES + PROVINCIAL_VETERINARY_MEDICAL_ASSOCIATION
+        if r["province"] == code
+    ]
+
+    return [{"name": r["name"], "phone": r["phone"], "type": r["type"]} for r in rows]
+
+def get_protocol(key, province_code):
+    """Return the protocol for a given disaster type with provincial contacts"""
+    protocol = copy.deepcopy(DISASTER_PROTOCOLS.get(key))
+    if protocol is None:
+        raise KeyError(f"No protocol for category '{key}'")
+
+    # Add provincial contacts
+    province_contacts_list = province_contacts(province_code)
+    protocol["emergency_contacts"].extend(province_contacts_list)
+
+    return protocol
 
 COMMON_SUPPLIES = [
     {"item": "Potable water", "quantity": 3, "unit": "day supply for all animals and staff"},
@@ -99,12 +92,53 @@ DISASTER_PROTOCOLS = {
         "disaster_type": "FLOOD",
         "created_at": "",
         "common_regions": ['River Flood-General: River valleys, Coastal areas, Low-lying areas', 'River Flood-Canada: Quebec (St. Lawrence River valley), British Columbia (Fraser Valley, Okanagan), Manitoba (Red River Valley), Atlantic Canada (New Brunswick\'s Saint John River)', 'Flash Flood-General: Urban areas, Mountainous regions, Dry riverbeds', 'Flash Flood-Canada: Alberta (Calgary), British Columbia (Vancouver), Ontario (Toronto), Quebec (Montreal)'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Check the clinic's flood risk based on location and historical data.",
+            "Store medical records, controlled drugs, and electronics on upper floors or in a secure off-site location",
+            "Install backflow valves on floor drains and a sump pump with battery or generator backup",
+            "Identify a higher-ground partner clinic or boarding facility, with written agreements in place",
+            "Keep sandbags, waterproof bins, transport crates, and a trailer or vehicle ready",
+        ],
+        "response_steps": [
+            "Monitor local flood warnings and weather alerts flood warnings, and evacuate before roads flood or close",
+            "Shut off power at the main panels if water reaches outlets, equipment or the panel itself",
+            "Move animals, supplies, and equipment to higher ground or upper floors.",
+            "Keep animals calm and isolate any with possible exposure to comtaminated water.",
+            "Evacuate animals to the designated partner clinic or boarding facility if necessary.",
+            "Log every animal moved, including owner name and microchip number before leaving"
+            "Document any damage and report to insurance and authorities as required.",
+            "Do not re-enter the clinic until authorities declare it safe, and check for structural damage, gas leaks, and electrical hazards.",
+        ],
+        "recovery_steps": [
+            "Assess the clinic for structural damage, water contamination, and electrical hazards before re-entry.",
+            "Document all damage for insurance claims and report to authorities as required.",
+            "Clean and disinfect the clinic thoroughly, including floors, walls, equipment, kennels, tables and supplies; Discard porous items that contacted floodwater.",
+            "Check all medical records, medications, refrigerated products and vaccines for water damage or contamination, and/or temperature excursions before use.",
+            "Examine all animals for signs of illness or injury especially those that may have been exposed to contaminated water, and provide necessary medical care.",
+            "Restock supplies and medications as needed.",
+            "Provide support and counseling to staff and clients affected by the flood.",
+        ],
+        "emergency_contacts": [
+            {"name": "Local river or flood forecasting authority", "phone": "[Insert number]", "type": "Flood forecasting"},
+            *COMMON_CONTACTS,
+        ],
+        "supplies_needed": [
+            {"item": "Sandbags", "quantity": 20, "unit": "bags"},
+            {"item": "Waterproof bins or containers", "quantity": 10, "unit": "bins"},
+            {"item": "Personal protective equipment (PPE) for staff", "quantity": 5, "unit": "sets"},
+            {"item": "Waterproof boots and gloves", "quantity": 5, "unit": "pairs"},
+            {"item": "Transport crates or carriers", "quantity": 10, "unit": "units"},
+            {"item": "Trailer or vehicle for evacuation", "quantity": 1, "unit": "vehicle"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Flood response and evacuation procedures for staff",
+            "Safe handling of animals during floods and water rescues",
+            "Use of sandbags, waterproofing techniques, and flood mitigation measures",
+            "First aid and CPR for animals in flood situations",
+            "Zoonotic disease prevention and hygiene practices during floods",
+            *COMMON_TRAINING,
+        ],
     },
     "WILDFIRE": {
         "id": 2,
@@ -113,12 +147,53 @@ DISASTER_PROTOCOLS = {
         "disaster_type": "WILDFIRE",
         "created_at": "",
         "common_regions": ['General: Dry forests, Grasslands, Mountain regions', 'Canada: British Columbia, Alberta (foothills/north), Saskatchewan, Manitoba, Ontario, Quebec, and the Northwest Territories'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Create a defensible space around the clinic by clearing flammable vegetation and materials within at least 10 meters of building.",
+            "Develop an evacuation plan for animals, staff, and clients that includes a trigger for action (e.g., an evacuation alert) and a destination that is outside the fire/smoke zone, including designated routes and shelters.",
+            "Assemble a 'go-kit' as for floods, with the addition of N95 respirators for staff and a supply of saline and oxygen for animals with respiratory compromise.",
+            "Keep emergency supplies, including water, food, and first aid kits, readily available.",
+            "Train staff on wildfire response procedures and animal handling during emergencies.",
+            "Train staff to recognize signs of smoke inhalation in animals (coughing, wheezing, rapid breathing, lethargy) and to provide initial stabilization.",
+            "Install air filtration systems to reduce smoke infiltration into the clinic.",
+            "Ensure the clinic has a backup power plan, as wildfires can cause prolonged outages.",
+        ],
+        "response_steps": [
+            "Monitor local wildfire alerts and air quality reports, and follow evacuation orders promptly. Do not wait for smoke to reach the clinic",
+            "Move animals to a safe location, away from the fire and smoke, using carriers or trailers as needed.",
+            "Keep animals indoors in a well-ventilated area with air filtration if evacuation is not possible/ordered. Use HEPA or high-efficiency filters in the HVAC system if possible.",
+            "Watch for signs of smoke inhalation: coughing, wheezing, rapid breathing, lethargy, blue gums, eye irritation,or nasal discharge.",
+            "Provide oxygen therapy for animals showing signs of smoke inhalation, if available.",
+            "Document all animal movements and maintain communication with staff and clients.",
+            "Do not return to the clinic until authorities declare it safe, and check for structural damage and hazards.",
+        ],
+        "recovery_steps": [
+            "Assess the extent of damage to the clinic and surrounding areas. Document any damage for insurance claims and report to authorities as required.",
+            "Coordinate with local authorities and emergency services to ensure a safe return. Do not re-enter until local authorities allow it and smoke and ash have cleared.",
+            "Inspect the facility for fire damage, smoke residue, and ash infiltration.",
+            "Implement a phased reopening plan, prioritizing safety and animal welfare.",
+            "Clean all surfaces and HVAC systems to remove ash and particulate matter.",
+            "Monitor animals, especially those with pre-existing respiratory conditions, for delayed effects of smoke inhalation for 24 to 48 hours after exposure (effects could be delayed).",
+            "Review and update emergency protocols based on lessons learned.",
+        ],
+        "emergency_contacts": [
+            {"name": "Provincial wildfire reporting line", "phone": "[Insert number]", "type": "Wildfire"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "N95 respirators for staff", "quantity": 5, "unit": "units"},
+            {"item": "Saline solution, eye wash and nebulizers for animals", "quantity": 2, "unit": "liters"},
+            {"item": "Portable HEPA air purifiers", "quantity": 2, "unit": "units"},
+            {"item": "Oxygen supply and delivery system for animals", "quantity": 1, "unit": "set"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Wildfire response and evacuation procedures for staff",
+            "Safe handling of animals during wildfires and smoke exposure",
+            "Use of N95 respirators and air filtration systems",
+            "First aid and CPR for animals affected by smoke inhalation",
+            "Zoonotic disease prevention and hygiene practices during wildfires",
+            *COMMON_TRAINING,
+        ],
     },
     "HEATWAVE": {
         "id": 3,

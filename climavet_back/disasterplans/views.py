@@ -8,7 +8,7 @@ from .services.plan_generator import IntelligentDisasterPlanGenerator as Disaste
 from .serializers import ( DisasterPlanSerializer, DisasterTypeSerializer, 
                           SpeciesTypeSerializer, ServiceTypeSerializer, 
                           ClinicTypeSerializer, DisasterPlanCreateSerializer)
-from .data.disaster_protocols import DISASTER_PROTOCOLS
+from .data.disaster_protocols import DISASTER_PROTOCOLS, get_protocol, PROVINCE_CODES
 
 
 # Create your views here.
@@ -107,15 +107,19 @@ class DisasterPlanViewSet(viewsets.ModelViewSet):
         This endpoint can be used to generate plans without needing to go through the full risk assessment process, 
         using predefined protocols as a starting point.
         """
-        disaster_type_id = (
-            request.query_params.get('disaster_type') 
-            if request.method == 'GET' 
-            else request.data.get('disaster_type')
-        )
+        params = request.query_params if request.method == 'GET' else request.data
+        disaster_type_id = params.get('disaster_type')
+        province = (params.get('province') or "AB").upper()
         
         if not disaster_type_id:
             return Response(
                 {'error': 'disaster_type is required'}, 
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if province not in PROVINCE_CODES:
+            return Response(
+                {'error': f'Unknown Province: {province}'}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -131,11 +135,13 @@ class DisasterPlanViewSet(viewsets.ModelViewSet):
             return Response({'error': f'Disaster type {disaster_type_id} not found'},
                             status=status.HTTP_404_NOT_FOUND)
 
-        protocol = DISASTER_PROTOCOLS.get(disaster_type.category)
-        if protocol is None:
+
+        try:
+            protocol = get_protocol(disaster_type.category, province)
+        except KeyError as e:
             return Response(
                 {'error': f'No protocol for category "{disaster_type.category}"'},
-                status=status.HTTP_404_NOT_FOUND,
+                status=status.HTTP_404_NOT_FOUND
             )
 
         return Response(protocol, status=status.HTTP_200_OK)
