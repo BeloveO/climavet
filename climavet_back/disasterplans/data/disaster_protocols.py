@@ -445,12 +445,55 @@ DISASTER_PROTOCOLS = {
                             'General: Coastal regions, Islands, Tropical areas', 
                             'Canada: Atlantic Canada (Nova Scotia, New Brunswick, Newfoundland and Labrador), and occasionally Quebec and Ontario (remnants of hurricanes)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Monitor weather forecasts and hurricane warnings, and have an evacuation plan in place for animals, staff, and clients.",
+            "Install Storm shutters or rated impact protectors on windows and doors, and secure outdoor equipment and structures.",
+            "Stock up on emergency supplies, including food, water, medications, and first aid kits for at least 72 hours.",
+            "Ensure backup power sources are available and functional, such as generators, fuel or battery backups for at least 72 hours.",
+            "Designate an interior windowless room or area as a safe shelter for animals and staff.",
+            "Develop a communication plan to keep staff and clients informed during the hurricane.",
+            "Train staff on hurricane response procedures and animal handling during emergencies.",
+            "Establish agreements with partner clinics or boarding facilities for temporary relocation of animals if evacuation is necessary.",
+            "Create a checklist for securing the clinic and animals before the hurricane arrives, including shutting off utilities and securing outdoor equipment.",
+        ],
+        "response_steps": [
+            "Follow evacuation orders and move animals to designated safe locations or partner clinics. Do not stay in a surge zone.",
+            "If sheltering in place, move staff and animals to the designated interior windowless room or area, and ensure they have access to food, water, and necessary medications.",
+            "Treat all downed power lines as live and avoid contact. Report them to the local utility company.",
+            "Keep an animal and staff inventory (head count) and log any movements or changes in condition hourly.",
+            "Monitor local weather updates and follow instructions from authorities.",
+            "Communicate with staff and clients about the situation and any necessary precautions.",
+        ],
+        "recovery_steps": [
+            "Assess the extent of damage to the clinic and surrounding areas, and document any damage for insurance claims.",
+            "Coordinate with local authorities and emergency services to ensure a safe return to the clinic.",
+            "Inspect the facility for structural damage, water intrusion, and electrical hazards before resuming operations.",
+            "Clean and disinfect the clinic thoroughly, including floors, walls, equipment, kennels, tables and supplies; Discard porous items that contacted floodwater.",
+            "Follow boil-water advisories till water is confirmed safe for use",
+            "Check all medical records, medications, refrigerated products and vaccines for water damage or contamination, and/or temperature excursions before use.",
+            "Examine all animals for signs of illness or injury especially those that may have been exposed to contaminated water or debris, and provide necessary medical care.",
+            "Restock supplies and medications as needed.",
+            "Provide support and counseling to staff and clients affected by the hurricane.",
+        ],
+        "emergency_contacts": [
+            {"name": "Local utility company", "phone": "[Insert number]", "type": "Utility"},
+            {"name": "Partner clinic or boarding facility", "phone": "[Insert number]", "type": "Clinic/Boarding"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Storm shutters or rated impact protectors eg plywood", "quantity": 10, "unit": "units"},
+            {"item": "Sandbags or flood barriers", "quantity": 20, "unit": "bags"},
+            {"item": "Tarps or waterproof covers", "quantity": 5, "unit": "units"},
+            {"item": "Bottled water", "quantity": 70, "unit": "liters"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Hurricane response and evacuation procedures for staff",
+            "Use of storm shutters, sandbags, and flood barriers",
+            "Shelter in place procedures and headcount tracking",
+            "Zoonotic disease prevention and hygiene practices during hurricanes",
+            *COMMON_TRAINING,
+        ],
     },
     "TORNADO": {
         "id": 8,
@@ -462,12 +505,46 @@ DISASTER_PROTOCOLS = {
                             'General: Plains, Midwest, Southern states', 
                             'Canada: Southern Ontario, Quebec, and the Prairies (Alberta, Saskatchewan, Manitoba)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Identify and designate a safe area within the clinic, usually the lowest windowless interior room such as a basement or interior room without windows.",
+            "Keep carriers, leashes, and first aid kits readily available in or near the designated safe area for quick access during a tornado warning.",
+            "Develop a tornado response plan that includes procedures for moving animals to the designated safe area, and ensure all staff are trained on the plan.",
+            "Confirm that every animal has a secure identification method (microchip, collar with ID tag) in case of separation during a tornado.",
+            "Secure outdoor equipment, kennels, and structures to prevent them from becoming flying debris during a tornado.",
+            "Keep emergency supplies, including food, water, medications, and first aid kits, readily available in the designated safe area.",
+            "Run emergency tornado drills with staff at least twice a year."
+        ],
+        "response_steps": [
+            "Monitor local tornado warnings and alerts, and move animals and staff to the designated safe area immediately when a warning is issued.",
+            "Keep animals calm and secure in carriers or enclosures and cover carriers with blankets or towels.",
+            "Avoid windows and exterior walls, stay low to the ground, and protect your head and neck.",
+            "Maintain communication with staff and clients, providing updates on the situation as needed.",
+            "Do not leave the shelter area until the warning is ended and the building is considered safe be authorities."
+        ],
+        "recovery_steps": [
+            "Assess the extent of damage to the clinic and surrounding areas, and document any damage for insurance claims.",
+            "Coordinate with local authorities and emergency services to ensure a safe return to the clinic.",
+            "Inspect the facility for structural damage, water intrusion, and electrical hazards before resuming operations.",
+            "Treat cuts, abrasions, and injuries sustained during the tornado.",
+            "Check for lost animals and check microchips and collars for owner information.",
+            "Restock supplies and medications as needed.",
+            "Provide support and counseling to staff and clients affected by the tornado."
+        ],
+        "emergency_contacts": [
+            {"name": "Local Animal Control or Shelter", "phone": "[Insert number]", "type": "Animal Services"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Emergency supplies (food, water, medications, first aid kits)", "quantity": 1, "unit": "set"},
+            {"item": "Extra Carriers and leashes", "quantity": 10, "unit": "units"},
+            {"item": "Blankets or towels", "quantity": 10, "unit": "units"},
+            {"item": "Weather radio or alert system", "quantity": 1, "unit": "unit"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Tornado response and shelter procedures for staff",
+            "Search and reunification procedures for lost animals",
+        ],
     },
     "COLD_WAVE": {
         "id": 9,
