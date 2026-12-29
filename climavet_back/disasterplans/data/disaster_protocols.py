@@ -91,7 +91,12 @@ DISASTER_PROTOCOLS = {
         "description": "Steps to take in the event of a flood, including evacuation procedures, securing the clinic, and protecting animals.",
         "disaster_type": "FLOOD",
         "created_at": "",
-        "common_regions": ['River Flood-General: River valleys, Coastal areas, Low-lying areas', 'River Flood-Canada: Quebec (St. Lawrence River valley), British Columbia (Fraser Valley, Okanagan), Manitoba (Red River Valley), Atlantic Canada (New Brunswick\'s Saint John River)', 'Flash Flood-General: Urban areas, Mountainous regions, Dry riverbeds', 'Flash Flood-Canada: Alberta (Calgary), British Columbia (Vancouver), Ontario (Toronto), Quebec (Montreal)'],
+        "common_regions": [
+                            'River Flood-General: River valleys, Coastal areas, Low-lying areas', 
+                            'River Flood-Canada: Quebec (St. Lawrence River valley), British Columbia (Fraser Valley, Okanagan), Manitoba (Red River Valley), Atlantic Canada (New Brunswick\'s Saint John River)', 
+                            'Flash Flood-General: Urban areas, Mountainous regions, Dry riverbeds', 
+                            'Flash Flood-Canada: Alberta (Calgary), British Columbia (Vancouver), Ontario (Toronto), Quebec (Montreal)'
+                            ],
         "preparation_steps": [
             "Check the clinic's flood risk based on location and historical data.",
             "Store medical records, controlled drugs, and electronics on upper floors or in a secure off-site location",
@@ -146,7 +151,9 @@ DISASTER_PROTOCOLS = {
         "description": "Guidelines for preparing for and responding to wildfires, including creating defensible space, evacuation plans, and protecting animals from smoke inhalation.",
         "disaster_type": "WILDFIRE",
         "created_at": "",
-        "common_regions": ['General: Dry forests, Grasslands, Mountain regions', 'Canada: British Columbia, Alberta (foothills/north), Saskatchewan, Manitoba, Ontario, Quebec, and the Northwest Territories'],
+        "common_regions": ['General: Dry forests, Grasslands, Mountain regions', 
+                           'Canada: British Columbia, Alberta (foothills/north), Saskatchewan, Manitoba, Ontario, Quebec, and the Northwest Territories'
+                           ],
         "preparation_steps": [
             "Create a defensible space around the clinic by clearing flammable vegetation and materials within at least 10 meters of building.",
             "Develop an evacuation plan for animals, staff, and clients that includes a trigger for action (e.g., an evacuation alert) and a destination that is outside the fire/smoke zone, including designated routes and shelters.",
@@ -201,13 +208,56 @@ DISASTER_PROTOCOLS = {
         "description": "Measures to take during heatwaves, such as ensuring adequate hydration for animals, providing cooling areas, and monitoring for signs of heat stress.",
         "disaster_type": "HEATWAVE",
         "created_at": "",
-        "common_regions": ['General: Desert areas, Urban centers, Southern regions', 'Canada: British Columbia (interior and coastal), Prairies (Alberta, Saskatchewan), Southern Ontario, Quebec, and increasingly, the Arctic'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "common_regions": ['General: Desert areas, Urban centers, Southern regions', 
+                           'Canada: British Columbia (interior and coastal), Prairies (Alberta, Saskatchewan), Southern Ontario, Quebec, and increasingly, the Arctic'
+                           ],
+        "preparation_steps": [
+            "Ensure the clinic has adequate backup cooling systems (air conditioning, fans, shade structures) and backup power for these systems. Test and maintain systems before the heatwave season.",
+            "Set up a heat stress monitoring protocol for animals, including regular checks for signs of heat stress.",
+            "Train staff to recognize signs of heat stress in animals (excessive panting, drooling, lethargy, vomiting, collapse).",
+            "Flag brachycephalic breeds (e.g., Bulldogs, Pugs) and animals with pre-existing conditions (e.g., heart disease, obesity) as high-risk for heat stress.",
+            "Stock up on water and electrolyte solutions for animals.",
+            "Create ventilated shaded areas and cooling stations for animals both indoors and outdoors.",
+            "Develop a communication plan to inform clients about heatwave precautions for their pets.",
+            "Schedule regular breaks for staff to prevent heat-related illnesses.",
+        ],
+        "response_steps": [
+            "Monitor local heat advisories and follow any public health recommendations.",
+            "Schedule walks, procedures, and transport for early mornings and evenings",
+            "Ensure all animals have access to fresh water and shaded areas.",
+            "Limit outdoor activities for animals during peak heat hours (typically 10 a.m. to 4 p.m.).",
+            "Keep indoors temperature at a safe level for all animals, ideally below 26°C (78°F), and monitor hourly.",
+            "Use cooling mats, fans, or air conditioning to help regulate animal body temperature.",
+            "Cool animals gradually with cool water, damp towels or fans, but avoid ice-cold water which can cause shock.",
+            "Watch for signs of heat stress in animals and provide immediate care if symptoms are observed.",
+            "Treat heatstroke as an emergency: panting, drooloing, vomiting, lethargy, collapse, seizures, or red/purple gums. Move the animal to a cool area and provide immediate veterinary care.",
+            "Keep detailed records of any animals showing signs of heat stress and the interventions provided.",
+        ],
+        "recovery_steps": [
+            "Assess any animals that experienced heat stress for ongoing or delayed health issues.",
+            "Check equipment and cooling systems for any damage or malfunctions during the heatwave.",
+            "Document the incident and review the response to identify areas for improvement.",
+            "Restock supplies and ensure cooling systems are ready for future heatwaves.",
+            "Provide support and counseling to staff and clients affected by the heatwave.",
+        ],
+        "emergency_contacts": [
+            {"name": "Provincial Health or Public Health Office", "phone": "[Insert number]", "type": "Health"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Portable fans and cooling mats", "quantity": 5, "unit": "units"},
+            {"item": "Electrolyte solutions for animals", "quantity": 2, "unit": "liters"},
+            {"item": "Water bowls and hydration stations", "quantity": 10, "unit": "units"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Heatwave response and animal care procedures for staff",
+            "Safe handling of animals during heatwaves and heat stress situations",
+            "Use of cooling equipment and hydration techniques",
+            "First aid and CPR for animals affected by heat stress",
+            "Zoonotic disease prevention and hygiene practices during heatwaves",
+            *COMMON_TRAINING,
+        ],
     },
     "POWER_OUTAGE": {
         "id": 4,
@@ -215,13 +265,63 @@ DISASTER_PROTOCOLS = {
         "description": "Steps to maintain clinic operations during power outages, including backup power solutions, securing perishable supplies, and ensuring animal safety.",
         "disaster_type": "POWER_OUTAGE",
         "created_at": "",
-        "common_regions": ['General: All regions, Areas prone to storms, Remote areas', 'Canada: Ontario and Quebec (ice storms/storms), Atlantic Canada (hurricanes/winter storms), and British Columbia (wind/ice)'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "common_regions": [
+                            'General: All regions, Areas prone to storms, Remote areas', 
+                            'Canada: Ontario and Quebec (ice storms/storms), Atlantic Canada (hurricanes/winter storms), and British Columbia (wind/ice)'
+                            ],
+        "preparation_steps": [
+            "Identify and test backup power sources",
+            "Size and maintain a generator or battery backup system for critical equipment (e.g., incubators, ventilators, refrigeration units).",
+            "Test and maintain uninterruptible power supplies (UPS) for essential electronics.",
+            "Identify which animals and equipment require continuous power and prioritize them for backup power.",
+            "Secure perishable supplies and medications",
+            "Keep a backup cold storage plan for vaccines and medications that require refrigeration eg. ice packs.",
+            "Ensure animal enclosures are properly ventilated and shaded",
+            "Establish communication protocols with staff and emergency services"
+        ],
+        "response_steps": [
+            "Activate backup power systems. Switch to generator or battery backup for critical equipment and ensure proper operation.",
+            "Monitor temperature-sensitive medications and vaccines, and move them to backup refrigeration if necessary.",
+            "Prioritize power for critical patients, then for essential clinic operations and equipment, and then for non-critical areas eg lighting.",
+            "Keep refrigerators and freezers closed as much as possible to maintain temperature and record temperatures every hour.",
+            "Do not run gasoline or propane generators indoors or in enclosed spaces to avoid carbon monoxide poisoning.",
+            "Move critically ill or injured animals to areas with backup power or to partner clinics if necessary or if outage is expected to be prolonged.",
+            "Communicate with staff and clients about the situation",
+            "Document any incidents or issues that arise during the outage"
+        ],
+        "recovery_steps": [
+            "Restart equipment and systems one piece at a time and confirm they work properly before moving on to the next or resuming care.",
+            "Assess the impact of the outage on clinic operations and animal welfare",
+            "Check refrigerated drugs and vaccines for temperature excursions against temperature logs before use, and document any issues.",
+            "Inspect generators, UPS systems, and other backup power equipment for damage or maintenance needs and refuel as needed.",
+            "Restock supplies and medications as needed",
+            "Review and update emergency protocols based on lessons learned"
+        ],
+        "emergency_contacts": [
+            {"name": "Local utility company", "phone": "[Insert number]", "type": "Utility"},
+            {"name": "Generator service provider", "phone": "[Insert number]", "type": "Service"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Backup generator or battery backup system", "quantity": 1, "unit": "unit"},
+            {"item": "Fuel for generator (gasoline, propane, diesel)", "quantity": 20, "unit": "liters"},
+            {"item": "Uninterruptible power supply (UPS) for critical electronics", "quantity": 2, "unit": "units"},
+            {"item": "Temperature monitoring devices for refrigerators and freezers", "quantity": 2, "unit": "units"},
+            {"item": "Ice packs or cold storage solutions for medications and vaccines", "quantity": 10, "unit": "units"},
+            {"item": "Extension cords and power strips", "quantity": 5, "unit": "units"},
+            {"item": "Portable lighting (flashlights, lanterns, headlamps)", "quantity": 5, "unit": "units"},
+            {"item": "portable oxygen supply and delivery system for animals", "quantity": 1, "unit": "set"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Power outage response and backup power procedures for staff",
+            "Generator startup, shutdown, and maintenance, and transfer switch procedures",
+            "Use of backup generators, UPS systems, and temperature monitoring devices",
+            "First aid and CPR for animals during power outages",
+            "Carbon monoxide safety and generator operation training for staff",
+            "Zoonotic disease prevention and hygiene practices during power outages",
+            *COMMON_TRAINING,
+        ],
     },
     "AIR_POLLUTION": {
         "id": 5,
@@ -229,13 +329,53 @@ DISASTER_PROTOCOLS = {
         "description": "Guidelines for protecting animals from poor air quality, including monitoring air quality levels, providing indoor shelter, and minimizing outdoor activities.",
         "disaster_type": "AIR_POLLUTION",
         "created_at": "",
-        "common_regions": ['General: Industrial areas, Major cities, Valley regions', 'Canada: B.C., Alberta, Saskatchewan, Manitoba, Northwest Territories, and Northern Ontario/Quebec (wildfire smoke), Ontario and Quebec (urban smog)'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "common_regions": [
+                            'General: Industrial areas, Major cities, Valley regions', 
+                            'Canada: B.C., Alberta, Saskatchewan, Manitoba, Northwest Territories, and Northern Ontario/Quebec (wildfire smoke), Ontario and Quebec (urban smog)'
+                            ],
+        "preparation_steps": [
+            "Subscribe to and monitor local air quality alerts and monitoring services",
+            "For Canada, use the Air Quality Health Index (AQHI) provided by Environment and Climate Change Canada",
+            "Upgrade HVAC systems with high-efficiency particulate air (HEPA) filters (at least MERV 13) and ensure proper maintenance and filter replacement",
+            "Fit test N95 respirators for staff and ensure proper training on their use",
+            "Plan for indoor only care especially for animals with respiratory conditions or those sensitive to air pollution eg brachycephalic breeds",
+            "Seal and reinforce air intake points where possible to reduce infiltration of outdoor air pollutants",
+        ],
+        "response_steps": [
+            "Implement air quality monitoring systems",
+            "Set indoor only care when AQHI is 7 or higher, and provide indoor shelter for animals during high pollution events",
+            "Close windows and doors and switch to HVAC recirculation mode.",
+            "Minimize outdoor activities for animals during poor air quality periods",
+            "Watch sensitive animals for signs of respiratory distress (coughing, wheezing, rapid breathing, lethargy, eye/nasal discharge) and provide supportive care as needed",
+            "Require staff to wear respirators when working outside or in areas with poor air quality.",
+        ],
+        "recovery_steps": [
+            "Assess the impact of the air pollution on animal welfare",
+            "Replace HVAC filters and clean air ducts after heavy exposure.",
+            "Monitor animals for delayed respiratory issues and provide follow-up care as needed",
+            "Test indoor air quality if odors or particulate matter persist after the event",
+            "Record exposure duration and any health issues for future reference and planning",
+            "Review and update emergency protocols based on lessons learned"
+        ],
+        "emergency_contacts": [
+            {"name": "Local Public Health Unit", "phone": "[Insert number]", "type": "Health"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "N95 respirators", "quantity": 5, "unit": "units"},
+            {"item": "HVAC filters (HEPA or MERV 13)", "quantity": 2, "unit": "units"},
+            {"item": "Portable HEPA air purifiers", "quantity": 2, "unit": "units"},
+            {"item": "Saline solution and nebulizers", "quantity": 2, "unit": "liters"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Air pollution response and indoor care procedures for staff",
+            "Use of N95 respirators and air filtration systems",
+            "Recognition of respiratory distress in animals and appropriate interventions",
+            "First aid and CPR for animals affected by respiratory distress",
+            "Zoonotic disease prevention and hygiene practices during air pollution events",
+            *COMMON_TRAINING,
+        ],
     },
     "EROSION": {
         "id": 6,
@@ -243,13 +383,57 @@ DISASTER_PROTOCOLS = {
         "description": "Measures to prevent and mitigate erosion around the clinic, including proper drainage, soil stabilization techniques, and protecting vulnerable areas.",
         "disaster_type": "EROSION",
         "created_at": "",
-        "common_regions": ['General: Coastal areas, Beachfront properties, Islands', 'Canada: Atlantic Canada (Prince Edward Island, Nova Scotia, Newfoundland and Labrador), and the Arctic coast (e.g., Tuktoyaktuk, N.W.T.)'],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "common_regions": [
+                            'General: Coastal areas, Beachfront properties, Islands', 
+                            'Canada: Atlantic Canada (Prince Edward Island, Nova Scotia, Newfoundland and Labrador), and the Arctic coast (e.g., Tuktoyaktuk, N.W.T.)'
+                            ],
+        "preparation_steps": [
+            "Assess the clinic's location and identify areas prone to erosion, such as slopes, riverbanks, or coastal areas.",
+            "Have a professional engineer or geotechnical expert evaluate the site and recommend erosion control measures.",
+            "Implement proper surface drainage systems and direct runoff to redirect water away from vulnerable areas.",
+            "Use soil stabilization techniques, such as planting vegetation, installing retaining walls, or using erosion control blankets.",
+            "Regularly inspect and maintain drainage systems and erosion control measures.",
+            "Avoid construction or landscaping activities that may exacerbate erosion, especially during rainy seasons.",
+            "Mark and secure any areas that are at risk of collapse or landslides, and restrict access to these areas.",
+            "Develop a contingency plan for relocating animals and equipment in case of severe erosion or landslides.",
+            "Train staff on erosion prevention measures and emergency response procedures.",
+        ],
+        "response_steps": [
+            "Monitor weather forecasts and erosion warnings, and be prepared to implement contingency plans if necessary.",
+            "Keep animals out of paddocks and runs that show cracks, subsidence, or other signs of instability.",
+            "Shut off utilities and fuel lines near eroded areas.",
+            "Move animals and equipment to safer grounds before erosionreaches them.",
+            "Check fencing, retaining walls, and other structures for damage, instability or shifts that could let animals escape.",
+            "Stay out of areas with active movement until a professional assesses the situation, and follow any evacuation orders issued by local authorities.",
+            "Communicate with staff, clients, and local authorities about the situation and any necessary precautions.",
+        ],
+        "recovery_steps": [
+            "Coordinate with local authorities and have a professional engineer or geotechnical expert evaluate the site and recommend repairs or reinforcements.",
+            "Repair or reinforce drainage systems, retaining walls, and other erosion control measures as recommended by experts.",
+            "Remove hazards from pastures and runs, such as exposed wires, holes, and sharp debris",
+            "Replant vegetation or implement additional soil stabilization techniques to prevent further erosion.",
+            "Check animals for injuries or stress related to the erosion event and provide necessary medical care.",
+            "Review and update emergency protocols based on lessons learned from the erosion event.",
+        ],
+        "emergency_contacts": [
+            {"name": "Local Municipal Office or Public Works Department", "phone": "[Insert number]", "type": "Municipal"},
+            {"name": "Geotechnical or Civil Engineering Consultant", "phone": "[Insert number]", "type": "Engineering"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Sandbags or erosion control bags and blankets", "quantity": 20, "unit": "bags"},
+            {"item": "Soil stabilization materials (e.g., geotextiles, mulch)", "quantity": 5, "unit": "units"},
+            {"item": "Temporary fencing or barriers", "quantity": 10, "unit": "units"},
+            *COMMON_SUPPLIES,
+        ],
+        "training_requirements": [
+            "Erosion prevention and mitigation procedures for staff",
+            "Safe handling of animals during erosion events",
+            "Recognition of signs of soil instability and appropriate interventions",
+            "Site hazards recognition for slopes, banks and unstable ground",
+            "Zoonotic disease prevention and hygiene practices during erosion events",
+            *COMMON_TRAINING,
+        ],
     },
     "HURRICANE": {
         "id": 7,
@@ -257,7 +441,10 @@ DISASTER_PROTOCOLS = {
         "description": "Steps to take in the event of a hurricane, including securing the clinic, evacuating animals if necessary, and preparing for power outages.",
         "disaster_type": "HURRICANE",
         "created_at": "",
-        "common_regions": ['General: Coastal regions, Islands, Tropical areas', 'Canada: Atlantic Canada (Nova Scotia, New Brunswick, Newfoundland and Labrador), and occasionally Quebec and Ontario (remnants of hurricanes)'],
+        "common_regions": [
+                            'General: Coastal regions, Islands, Tropical areas', 
+                            'Canada: Atlantic Canada (Nova Scotia, New Brunswick, Newfoundland and Labrador), and occasionally Quebec and Ontario (remnants of hurricanes)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
@@ -271,7 +458,10 @@ DISASTER_PROTOCOLS = {
         "description": "Guidelines for preparing for and responding to tornadoes, including identifying safe areas within the clinic and protecting animals from flying debris.",
         "disaster_type": "TORNADO",
         "created_at": "",
-        "common_regions": ['General: Plains, Midwest, Southern states', 'Canada: Southern Ontario, Quebec, and the Prairies (Alberta, Saskatchewan, Manitoba)'],
+        "common_regions": [
+                            'General: Plains, Midwest, Southern states', 
+                            'Canada: Southern Ontario, Quebec, and the Prairies (Alberta, Saskatchewan, Manitoba)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
@@ -285,7 +475,10 @@ DISASTER_PROTOCOLS = {
         "description": "Measures to take during cold waves, such as ensuring adequate heating for animals, providing warm shelter, and monitoring for signs of hypothermia.",
         "disaster_type": "COLD_WAVE",
         "created_at": "",
-        "common_regions": ['General: Northern regions, Mountainous areas, Continental interiors', 'Canada: Northern Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'],
+        "common_regions": [
+                            'General: Northern regions, Mountainous areas, Continental interiors', 
+                            'Canada: Northern Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
@@ -299,7 +492,10 @@ DISASTER_PROTOCOLS = {
         "description": "Guidelines for preparing for and responding to blizzards, including securing the clinic, providing warm shelter for animals, and monitoring for signs of hypothermia.",
         "disaster_type": "BLIZZARD",
         "created_at": "",
-        "common_regions": ['General: Northern states, Mountain regions, Great Lakes area', 'Canada: Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'],
+        "common_regions": [
+                            'General: Northern states, Mountain regions, Great Lakes area', 
+                            'Canada: Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
@@ -313,7 +509,10 @@ DISASTER_PROTOCOLS = {
         "description": "Steps to take in the event of an earthquake, including securing the clinic, evacuating animals if necessary, and ensuring structural safety.",
         "disaster_type": "EARTHQUAKE",
         "created_at": "",
-        "common_regions": ['General: Fault lines, Pacific Ring of Fire, Tectonic plate boundaries', 'Canada: British Columbia (west coast), Yukon, the Arctic (N.W.T.), the Saint Lawrence and Ottawa River valleys (Quebec/Ontario)'],
+        "common_regions": [
+                            'General: Fault lines, Pacific Ring of Fire, Tectonic plate boundaries', 
+                            'Canada: British Columbia (west coast), Yukon, the Arctic (N.W.T.), the Saint Lawrence and Ottawa River valleys (Quebec/Ontario)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
@@ -327,7 +526,10 @@ DISASTER_PROTOCOLS = {
         "description": "Guidelines for preparing for and responding to avalanches, including securing the clinic, evacuating animals if necessary, and ensuring safety in avalanche-prone areas.",
         "disaster_type": "AVALANCHE",
         "created_at": "",
-        "common_regions": ['General: Mountain ranges, Ski areas, Steep slopes', 'Canada: British Columbia (Rocky Mountains, Coast Mountains), Alberta (Rocky Mountains), and the Arctic (N.W.T., Yukon)'],
+        "common_regions": [
+                            'General: Mountain ranges, Ski areas, Steep slopes', 
+                            'Canada: British Columbia (Rocky Mountains, Coast Mountains), Alberta (Rocky Mountains), and the Arctic (N.W.T., Yukon)'
+                            ],
         "preparation_steps": [],
         "response_steps": [],
         "recovery_steps": [],
