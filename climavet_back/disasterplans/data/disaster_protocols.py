@@ -556,12 +556,57 @@ DISASTER_PROTOCOLS = {
                             'General: Northern regions, Mountainous areas, Continental interiors', 
                             'Canada: Northern Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Ensure the clinic has adequate backup heating systems (space heaters, radiant heaters, heat lamps) and backup power for these systems. Test and maintain systems before the cold wave season.",
+            "Set up a hypothermia monitoring protocol for animals, including regular checks for signs of hypothermia and minimum indoor temperature thresholds.",
+            "Train staff to recognize signs of hypothermia in animals (shivering, lethargy, weakness, pale or blue gums).",
+            "Insulate pipes and protect water lines in exposed areas.",
+            "Stock up on warm bedding, blankets, and heating pads for animals.",
+            "Create insulated and heated areas for animals both indoors and outdoors.",
+            "Develop a communication plan to inform clients about cold wave precautions for their pets.",
+            "Schedule regular breaks for staff to prevent cold-related illnesses.",
+            "Plan for staff overnight stays if roads may be closed."
+        ],
+        "response_steps": [
+            "Monitor local cold wave advisories and follow any public health recommendations.",
+            "Ensure all animals have access to warm shelter and bedding.",
+            "Check that water sources are not frozen.",
+            "Never leave animals unattended in vehicles.",
+            "Limit outdoor activities for animals during extreme cold periods.",
+            "Bring outdoor animals inside, including barn and working animals during this period.",
+            "Keep indoor temperature at a safe level for all animals, ideally above 18°C (65°F), and monitor hourly.",
+            "Use heating pads or heat lamps to help regulate animal body temperature, but ensure they are used safely to prevent burns.",
+            "Watch for signs of hypothermia in animals and provide immediate care if symptoms are observed.",
+            "Treat hypothermia as an emergency: shivering, lethargy, weakness, pale or blue gums. Move the animal to a warm area and provide immediate veterinary care.",
+            "Keep detailed records of any animals showing signs of hypothermia and the interventions provided.",
+        ],
+        "recovery_steps": [
+            "Assess any animals that experienced hypothermia for ongoing or delayed health issues.",
+            "Check ears, tails, paws and skin for frostbite, and treat with gradual rewarming",
+            "Check heating equipment and ventilation systems for any damage or malfunctions during the cold wave.",
+            "Check for frozen or burst pipes",
+            "Document the incident and review the response to identify areas for improvement.",
+            "Restock supplies and ensure heating systems are ready for future cold waves.",
+            "Warn Clients about anti-freeze and de-icing salts which are toxic to pets.",
+            "Provide support and counseling to staff and clients affected by the cold wave.",
+        ],
+        "emergency_contacts": [
+            {"name": "Heating system service provider", "phone": "[Insert number]", "type": "Service"},
+            {"name": "Poison control centre", "phone": "[Insert number]", "type": "Toxicology"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Heated pads or heated bedding", "quantity": 6, "unit": "units"},
+            {"item": "Warm blankets and insulated bedding", "quantity": 20, "unit": "units"},
+            {"item": "Pipe insulation and heat tape", "quantity": 1, "unit": "set"},
+            {"item": "Warm water bottles and towels", "quantity": 10, "unit": "units"},
+            *COMMON_SUPPLIES
+        ],
+        "training_requirements": [
+            "Recognition and rewarming of hypothermia and frostbite",
+            "Safe and gradual warming techniques"
+            *COMMON_TRAINING
+        ],
     },
     "BLIZZARD": {
         "id": 10,
