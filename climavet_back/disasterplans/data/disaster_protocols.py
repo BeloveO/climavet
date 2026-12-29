@@ -68,7 +68,7 @@ def get_protocol(key, province_code):
 
 COMMON_SUPPLIES = [
     {"item": "Potable water", "quantity": 3, "unit": "day supply for all animals and staff"},
-    {"item": "Non-perishable food for animals", "quantity": 3, "unit": "day supply"},
+    {"item": "Non-perishable food for animals and humans", "quantity": 3, "unit": "day supply"},
     {"item": "Battery or hand-crank flashlights with spare batteries", "quantity": 4, "unit": "units"},
     {"item": "Battery or hand-crank radio", "quantity": 1, "unit": "unit"},
     {"item": "Veterinary emergency first aid kit", "quantity": 2, "unit": "kits"},
@@ -544,6 +544,7 @@ DISASTER_PROTOCOLS = {
         "training_requirements": [
             "Tornado response and shelter procedures for staff",
             "Search and reunification procedures for lost animals",
+            *COMMON_TRAINING
         ],
     },
     "COLD_WAVE": {
@@ -618,12 +619,56 @@ DISASTER_PROTOCOLS = {
                             'General: Northern states, Mountain regions, Great Lakes area', 
                             'Canada: Ontario, Quebec, the Prairies (Alberta, Saskatchewan, Manitoba), and the Arctic (N.W.T., Nunavut)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Arrange a snow removal contract and confirm access routes to the clinic",
+            "Keep a reliable backup generator and an adequate fuel supply on site for heat and critical care",
+            "Pre-stock supplies for at least 72 hours (preferably one week), including food, bedding, and medications.",
+            "Arrange overnight accommodation for staff who live far away",
+            "Have a plan for staff to shelter in place at the clinic if necessary, including food, water, and bedding for staff.",
+            "Set a closure policy and a staff communication tree for storms",
+            "Monitor weather forecasts and issue early warnings to staff and clients."
+        ],
+        "response_steps": [
+            "Close early when the forecast shows whiteout conditions or road closures",
+            "Activate the ICS and Emergency Coordinator, if available.",
+            "If a blizzard warning is issued, close the clinic to non-essential services and reschedule appointments where possible.",
+            "Provide emergency care only for animals that cannot wait",
+            "Ensure all animals are indoors and warm; provide extra bedding and monitor temperatures.",
+            "Keep exhaust vents and furnace flues clear of snow to prevent carbon monoxide buildup",
+            "If staff are unable to leave, activate the shelter-in-place plan.",
+            "Monitor the generator and fuel levels; conserve power if necessary.",
+            "Notify clients and partner clinics of clinic's status/closure and emergency contact arrangements via phone and social media.",
+        ],
+        "recovery_steps": [
+            "Once the storm has passed, assess the building for damage (e.g., roof snow load, frozen pipes).",
+            "Clear snow from exhaust vents, flues, access routes and vents before restarting heating",
+            "Check on the health of all animals, especially those that may have been stressed by the cold.",
+            "Check animals for frostbite and cold stress, and treat with gradual rewarming",
+            "Restock supplies and review staff safety performance",
+            "Contact clients about rescheduled appointments and outstanding care",
+            "Debrief with staff and update the blizzard plan."
+        ],
+        "emergency_contacts": [
+            {"name": "Snow removal or road maintenance contractor", "phone": "[Insert number]", "type": "Service"},
+            {"name": "Local utility company", "phone": "[Insert number]", "type": "Utility"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Snow shovels and ice melt (pet-safe)", "quantity": 2, "unit": "units"},
+            {"item": "Carbon monoxide detectors", "quantity": 2, "unit": "units"},
+            {"item": "Fuel for heating and generator", "quantity": 100, "unit": "litres"},
+            {"item": "Heated pads or heated bedding", "quantity": 6, "unit": "units"},
+            {"item": "Warm blankets and insulated bedding", "quantity": 20, "unit": "units"},
+        ],
+        "training_requirements": [
+            "Carbon monoxide safety and generator operation",
+            "Winter driving and staff safety procedures",
+            "Blizzard shelter-in-place training for staff",
+            "Backup generator and snow removal equipment training",
+            "Recognition and Management of Hypothermia and Frostbite in animals.",
+            "Annual drill to test the clinic's blizzard response."
+            *COMMON_TRAINING
+        ],
     },
     "EARTHQUAKE": {
         "id": 11,
@@ -635,12 +680,60 @@ DISASTER_PROTOCOLS = {
                             'General: Fault lines, Pacific Ring of Fire, Tectonic plate boundaries', 
                             'Canada: British Columbia (west coast), Yukon, the Arctic (N.W.T.), the Saint Lawrence and Ottawa River valleys (Quebec/Ontario)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Have a structural engineer assess the building against seismic codes and the building's seismic resilience if in a high-risk zone..",
+            "Secure cages, heavy shelving, cabinets, and heavy equipment such as anesthesia machines and X-ray unitsto walls/ground.",
+            "Identify safe spots in each room (under sturdy furniture, against interior walls) and dangerous spots (near windows, tall furniture).",
+            "Fit latches or locks on cabinets holding drugs and anesthetic gases",
+            "Store animals in secured carriers or cages rather than open runs",
+            "Shut-off valves for gas and water should be labelled and accessible",
+            "Conduct regular 'Drop, Cover, and Hold On' drills with all staff.",
+            "Develop a plan for post-earthquake evacuation and a meeting location for staff.",
+        ],
+        "response_steps": [
+            "Drop, cover, and hold on; do not run outdoors during shaking",
+            "During the shaking: Drop to the ground, take cover under a sturdy desk or table, and hold on until the shaking stops. Stay away from windows and tall furniture.",
+            "After shaking stops, activate the ICS and Emergency Coordinator if available and check staff for injuries and provide first aid",
+            "Secure animals in carriers, then check them for injuries",
+            "Shut off gas if you smell gas or hear hissing; leave the building if needed",
+            "Expect aftershocks and repeat the drop-cover-hold response",
+            "Evacuate the building if authorities deem it safe to do so, using stairs (not elevators). Assist animals and people with disabilities.",
+            "Account for all staff and animals at the designated meeting location.",
+            "Do not re-enter the building until it has been declared safe by authorities."
+        ],
+        "recovery_steps": [
+            "Do not re-enter until a structural inspection for damage, gas leaks, and electrical hazards is complete",
+            "Clean up spilled drugs and chemicals using the hazardous materials procedure",
+            "Check animals for crush injuries, lacerations, and stress",
+            "Replace broken containers and check drug inventory for losses",
+            "Expect aftershocks; be prepared to 'Drop, Cover, and Hold On' again.",
+            "Document all damage with photographs and video for insurance claims.",
+            "Assess the psychological impact on staff and animals.",
+            "Review and update the earthquake preparedness plan based on lessons learned."
+        ],
+        "emergency_contacts": [
+            {"name": "Natural Resources Canada earthquake information", "phone": "See earthquakescanada.nrcan.gc.ca", "type": "Information"},
+            {"name": "Structural engineer", "phone": "[Insert number]", "type": "Engineering"},
+            {"name": "Local utility company", "phone": "[Insert number]", "type": "Utility"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Hard hats and work gloves", "quantity": 4, "unit": "sets"},
+            {"item": "Spill kit for drugs and chemicals", "quantity": 1, "unit": "kit"},
+            {"item": "Wrench or tool for shutting off gas and water", "quantity": 1, "unit": "unit"},
+            {"item": "Extra Carriers and leashes", "quantity": 10, "unit": "units"},
+            {"item": "Blankets or towels", "quantity": 10, "unit": "units"},
+            {"item": "Weather radio or alert system", "quantity": 1, "unit": "unit"},
+            {"item": "Whistle to signal for help", "quantity": 1, "unit": "unit"},
+            *COMMON_SUPPLIES
+        ],
+        "training_requirements": [
+            "Drop, cover, and hold on drills",
+            "Hazardous material spill response for drugs and anesthetic gases",
+            "Evacuation plan and the location of the meeting point training",
+            "Post-earthquake safety training, including how to shut off gas and electricity.",
+            *COMMON_TRAINING
+        ],
     },
     "AVALANCHE": {
         "id": 12,
@@ -652,11 +745,55 @@ DISASTER_PROTOCOLS = {
                             'General: Mountain ranges, Ski areas, Steep slopes', 
                             'Canada: British Columbia (Rocky Mountains, Coast Mountains), Alberta (Rocky Mountains), and the Arctic (N.W.T., Yukon)'
                             ],
-        "preparation_steps": [],
-        "response_steps": [],
-        "recovery_steps": [],
-        "emergency_contacts": [],
-        "supplies_needed": [],
-        "training_requirements": [],
+        "preparation_steps": [
+            "Check the clinic's location against avalanche hazard maps from Avalanche Canada",
+            "If the clinic is in an avalanche-prone area, have a professional avalanche risk assessment conducted for the site.",
+            "Monitor local avalanche bulletins and be prepared to evacuate when the risk is high.",
+            "Identify safe shelter away from avalanche paths and develop an evacuation plan that includes a route to safe terrain outside the avalanche runout zone.",
+            "Plan alternate access routes in case roads close",
+            "Require avalanche safety training for staff who travel to remote animal calls",
+            "Assemble a winter 'go-kit' with extra warm clothing, blankets, and supplies for staff and animals.",
+            "Ensure the clinic has a means of communication (e.g., satellite phone) that works if landlines and cell towers are down."
+            "Carry avalanche rescue gear (beacon, probe, shovel) for field trips in avalanche terrain",
+        ],
+        "response_steps": [
+            "Monitor avalanche bulletins at avalanche.ca and local road conditions",
+            "If an avalanche warning is issued for the area, activate the ICS and consider pre-emptive evacuation if the risk is extreme and evacuation is deemed safe by authorities.",
+            "Avoid travel through avalanche paths during high-hazard warnings",
+            "Shelter in the safest interior room away from slopes if an avalanche threatens",
+            "Keep animals indoors and monitor for signs of injury or stress",
+            "Do not attempt rescue in avalanche terrain without training and proper gear",
+            "If anyone is caught in the avalanche, initiate a search and rescue, call for professional help immediately.",
+            "Provide emergency medical care to any injured animals or people."
+        ],
+        "recovery_steps": [
+            "Do not return to the clinic until the area has been declared safe by avalanche professionals.",
+            "Clear snow from vents, flues, and entrances; check for carbon monoxide before restarting heat",
+            "Assess the building and access roads for damage before re-entry",
+            "Treat animals and staff for cold injuries and trauma",
+            "Report avalanche damage to local authorities and update the hazard map",
+            "Document damage for insurance.",
+            "Provide ongoing care for animals that were injured or stressed.",
+            "Review and update the avalanche preparedness plan."
+        ],
+        "emergency_contacts": [
+            {"name": "Avalanche Canada", "phone": "See avalanche.ca", "type": "Avalanche forecasting"},
+            {"name": "Local search and rescue", "phone": "[Insert number]", "type": "Rescue"},
+            *COMMON_CONTACTS
+        ],
+        "supplies_needed": [
+            {"item": "Avalanche beacons, probes, and shovels", "quantity": 4, "unit": "sets"},
+            {"item": "Thermal blankets", "quantity": 10, "unit": "units"},
+            {"item": "Snow removal tools for vents and entrances", "quantity": 2, "unit": "units"},
+            {"item": "Weather radio or alert system", "quantity": 1, "unit": "unit"},
+            *COMMON_SUPPLIES
+        ],
+        "training_requirements": [
+            "Avalanche Skills Training (AST 1) for field staff",
+            "Companion rescue with beacon, probe, and shovel",
+            "Avalanche evacuation plan training and the location of safe zones.",
+            "Rapid evacuation in the event of an avalanche warning drills at least once yearly."
+            *COMMON_TRAINING
+        ],
     }
 }
